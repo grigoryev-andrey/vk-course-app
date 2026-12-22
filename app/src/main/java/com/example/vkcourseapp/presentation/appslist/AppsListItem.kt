@@ -18,14 +18,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
-import com.example.vkcourseapp.AppDto
+import com.example.vkcourseapp.domain.AppsItem
 
 private val AccentColor = Color(0xFF6750A4)
 private val SecondaryTextColor = Color(0xFF77717F)
 
 @Composable
 fun AppsListItem(
-    app: AppDto,
+    app: AppsItem,
     modifier: Modifier = Modifier,
     onClick: () -> Unit
 ) {

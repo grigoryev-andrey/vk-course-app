@@ -1,27 +1,36 @@
 package com.example.vkcourseapp.presentation.appdetails
 
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.vkcourseapp.AppDto
-import com.example.vkcourseapp.AppsApi
+import com.example.vkcourseapp.data.AppRepositoryImpl
+import com.example.vkcourseapp.domain.AppsItem
 import com.example.vkcourseapp.presentation.appslist.AppsListItem
 
 @Composable
 fun ShowcaseSection(
-    onAppClick: (AppDto) -> Unit,
+    onAppClick: (AppsItem) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val apps = remember {
-        AppsApi.getSimilarApps().take(9)
+    val repository = remember { AppRepositoryImpl() }
+
+    val apps by produceState(initialValue = emptyList()) {
+        value = repository.getAppsList().take(9)
     }
 
     val pagerState = rememberPagerState(

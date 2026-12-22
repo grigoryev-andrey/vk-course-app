@@ -3,7 +3,8 @@ package com.example.vkcourseapp.presentation.appdetails
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.vkcourseapp.AppsApi
+import com.example.vkcourseapp.data.AppRepositoryImpl
+import com.example.vkcourseapp.domain.Category
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -24,6 +25,8 @@ class AppDetailsViewModel(
     private val _events = Channel<AppDetailsEvent>(Channel.BUFFERED)
     val events = _events.receiveAsFlow()
 
+    private val repository = AppRepositoryImpl()
+
     init {
         loadAppDetails()
     }
@@ -34,11 +37,11 @@ class AppDetailsViewModel(
             try {
                 delay(2.seconds)
 
-                val selectedApp = AppsApi.getSimilarApps().firstOrNull {
+                val selectedApp = repository.getAppsList().firstOrNull {
                     it.id == appId
                 } ?: throw IllegalStateException("Приложение не найдено")
 
-                val details = getApp().copy(
+                val details = repository.getAppDetails().copy(
                     name = selectedApp.name,
                     iconUrl = selectedApp.iconUrl,
                     description = selectedApp.description,

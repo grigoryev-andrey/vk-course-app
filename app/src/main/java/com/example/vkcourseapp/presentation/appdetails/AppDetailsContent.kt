@@ -18,14 +18,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.example.vkcourseapp.AppDto
+import com.example.vkcourseapp.domain.AppsItem
+import com.example.vkcourseapp.domain.AppDetails
 
 @Composable
 fun AppDetailsContent(
     appDetails: AppDetails,
     onBackClick: () -> Unit,
     onActionClick: () -> Unit,
-    onShowcaseAppClick: (AppDto) -> Unit
+    onShowcaseAppClick: (AppsItem) -> Unit
 ) {
     var descriptionCollapsed by remember(appDetails.name) {
         mutableStateOf(false)

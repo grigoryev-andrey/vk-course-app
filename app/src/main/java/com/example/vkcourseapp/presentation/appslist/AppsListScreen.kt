@@ -31,14 +31,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.vkcourseapp.AppDto
+import com.example.vkcourseapp.domain.AppsItem
 import com.example.vkcourseapp.presentation.theme.AccentColor
 import com.example.vkcourseapp.presentation.theme.ScreenColor
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AppsListScreen(
-    onAppClick: (AppDto) -> Unit
+    onAppClick: (AppsItem) -> Unit
 ) {
     val viewModel = viewModel<AppsListViewModel>()
     val uiState by viewModel.uiState.collectAsState()

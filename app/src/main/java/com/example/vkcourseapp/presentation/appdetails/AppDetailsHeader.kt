@@ -23,6 +23,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.example.vkcourseapp.R
+import com.example.vkcourseapp.domain.AppDetails
+import com.example.vkcourseapp.domain.Category
 import kotlin.math.roundToInt
 
 @Composable
