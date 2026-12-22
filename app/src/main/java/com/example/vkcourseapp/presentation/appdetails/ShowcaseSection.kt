@@ -10,31 +10,24 @@ import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.produceState
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.vkcourseapp.data.AppRepositoryImpl
 import com.example.vkcourseapp.domain.AppsItem
 import com.example.vkcourseapp.presentation.appslist.AppsListItem
 
 @Composable
 fun ShowcaseSection(
+    apps: List<AppsItem>,
     onAppClick: (AppsItem) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
-    val repository = remember { AppRepositoryImpl() }
-
-    val apps by produceState(initialValue = emptyList()) {
-        value = repository.getAppsList().take(9)
-    }
+    if (apps.isEmpty()) return
 
     val pagerState = rememberPagerState(
-        pageCount = { 3 }
+        pageCount = { (apps.size + 2) / 3 }
     )
 
     Column(

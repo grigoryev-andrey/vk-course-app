@@ -24,6 +24,7 @@ import com.example.vkcourseapp.domain.AppDetails
 @Composable
 fun AppDetailsContent(
     appDetails: AppDetails,
+    showcaseApps: List<AppsItem>,
     onBackClick: () -> Unit,
     onActionClick: () -> Unit,
     onShowcaseAppClick: (AppsItem) -> Unit
@@ -95,6 +96,7 @@ fun AppDetailsContent(
         )
 
         ShowcaseSection(
+            apps = showcaseApps,
             onAppClick = onShowcaseAppClick,
             modifier = Modifier.padding(bottom = 16.dp)
         )
