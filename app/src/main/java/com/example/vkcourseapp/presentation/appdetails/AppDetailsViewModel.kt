@@ -3,18 +3,23 @@ package com.example.vkcourseapp.presentation.appdetails
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.vkcourseapp.data.AppRepositoryImpl
+import com.example.vkcourseapp.domain.AppRepository
+import com.example.vkcourseapp.domain.AppsItem
 import com.example.vkcourseapp.domain.Category
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 import kotlin.time.Duration.Companion.seconds
 
-class AppDetailsViewModel(
-    savedStateHandle: SavedStateHandle
+@HiltViewModel
+class AppDetailsViewModel @Inject constructor(
+    savedStateHandle: SavedStateHandle,
+    private val repository: AppRepository,
 ) : ViewModel() {
 
     private val appId: String? = savedStateHandle["appId"]
@@ -25,10 +30,12 @@ class AppDetailsViewModel(
     private val _events = Channel<AppDetailsEvent>(Channel.BUFFERED)
     val events = _events.receiveAsFlow()
 
-    private val repository = AppRepositoryImpl()
+    private val _showcaseApps = MutableStateFlow<List<AppsItem>>(emptyList())
+    val showcaseApps = _showcaseApps.asStateFlow()
 
     init {
         loadAppDetails()
+        loadShowcaseApps()
     }
 
     fun loadAppDetails() {
@@ -53,6 +60,16 @@ class AppDetailsViewModel(
                 _uiState.value = AppDetailsState.Error(
                     exception.message ?: "Не удалось загрузить информацию о приложении"
                 )
+            }
+        }
+    }
+
+    fun loadShowcaseApps() {
+        viewModelScope.launch {
+            try {
+                _showcaseApps.value = repository.getAppsList().take(9)
+            } catch (exception: Exception) {
+                _showcaseApps.value = emptyList()
             }
         }
     }

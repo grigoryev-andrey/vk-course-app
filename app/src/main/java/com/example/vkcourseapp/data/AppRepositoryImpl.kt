@@ -3,10 +3,11 @@ package com.example.vkcourseapp.data
 import com.example.vkcourseapp.domain.AppRepository
 import com.example.vkcourseapp.domain.AppDetails
 import com.example.vkcourseapp.domain.AppsItem
+import javax.inject.Inject
 
-class AppRepositoryImpl: AppRepository {
-    private val appApi = AppApi()
-
+class AppRepositoryImpl @Inject constructor(
+    private val appApi: AppApi,
+): AppRepository {
     override suspend fun getAppDetails(): AppDetails {
         return appApi.getAppDetails().toDomain()
     }

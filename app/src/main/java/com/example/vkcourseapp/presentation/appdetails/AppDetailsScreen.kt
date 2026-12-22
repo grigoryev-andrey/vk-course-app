@@ -12,7 +12,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.example.vkcourseapp.domain.AppsItem
 
 @Composable
@@ -21,9 +21,10 @@ fun AppDetailsScreen(
     onBackClick: () -> Unit,
     onShowcaseAppClick: (AppsItem) -> Unit
 ) {
-    val viewModel = viewModel<AppDetailsViewModel>()
+    val viewModel = hiltViewModel<AppDetailsViewModel>()
     val uiState by viewModel.uiState.collectAsState()
     val snackbarHostState = remember { SnackbarHostState() }
+    val showcaseApps by viewModel.showcaseApps.collectAsState()
 
     LaunchedEffect(viewModel) {
         viewModel.events.collect { event ->
@@ -48,6 +49,7 @@ fun AppDetailsScreen(
                 AppDetailsState.Loading -> AppDetailsLoading()
                 is AppDetailsState.Content -> AppDetailsContent(
                     appDetails = state.appDetails,
+                    showcaseApps = showcaseApps,
                     onBackClick = onBackClick,
                     onActionClick = viewModel::onActionClick,
                     onShowcaseAppClick = onShowcaseAppClick

@@ -30,7 +30,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.example.vkcourseapp.domain.AppsItem
 import com.example.vkcourseapp.presentation.theme.AccentColor
 import com.example.vkcourseapp.presentation.theme.ScreenColor
@@ -40,7 +40,7 @@ import com.example.vkcourseapp.presentation.theme.ScreenColor
 fun AppsListScreen(
     onAppClick: (AppsItem) -> Unit
 ) {
-    val viewModel = viewModel<AppsListViewModel>()
+    val viewModel = hiltViewModel<AppsListViewModel>()
     val uiState by viewModel.uiState.collectAsState()
     val snackbarHostState = remember { SnackbarHostState() }
 
