@@ -1,4 +1,4 @@
-package com.example.vkcourseapp.presentation.appdetails
+package com.example.vkcourseapp.domain
 
 data class AppDetails(
     val name: String,

@@ -14,11 +14,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.vkcourseapp.AppDto
+import com.example.vkcourseapp.domain.AppsItem
 import com.example.vkcourseapp.presentation.theme.SecondaryTextColor
 
 @Composable
-fun AppsListContent(apps: List<AppDto>, onAppClick: (AppDto) -> Unit) {
+fun AppsListContent(apps: List<AppsItem>, onAppClick: (AppsItem) -> Unit) {
     Column(modifier = Modifier.fillMaxSize()) {
         Text(
             text = "Подборка для вас",
