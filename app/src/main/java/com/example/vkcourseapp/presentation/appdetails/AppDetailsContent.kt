@@ -60,7 +60,7 @@ fun AppDetailsContent(
         Spacer(Modifier.height(12.dp))
 
         ScreenshotsList(
-            screenshotUrlList = appDetails.screenshotUrlList,
+            screenshotUrlList = appDetails.screenshotUrlList!!,
             contentPadding = PaddingValues(horizontal = 16.dp)
         )
 

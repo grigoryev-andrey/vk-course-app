@@ -5,7 +5,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.vkcourseapp.domain.AppRepository
 import com.example.vkcourseapp.domain.AppsItem
-import com.example.vkcourseapp.domain.Category
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
@@ -44,16 +43,7 @@ class AppDetailsViewModel @Inject constructor(
             try {
                 delay(2.seconds)
 
-                val selectedApp = repository.getAppsList().firstOrNull {
-                    it.id == appId
-                } ?: throw IllegalStateException("Приложение не найдено")
-
-                val details = repository.getAppDetails().copy(
-                    name = selectedApp.name,
-                    iconUrl = selectedApp.iconUrl,
-                    description = selectedApp.description,
-                    category = Category.APP
-                )
+                val details = repository.getAppDetails(appId.toString())
 
                 _uiState.value = AppDetailsState.Content(details)
             } catch (exception: Exception) {

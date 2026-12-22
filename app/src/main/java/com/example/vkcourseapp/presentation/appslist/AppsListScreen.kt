@@ -61,7 +61,7 @@ fun AppsListScreen(
                     Column {
                         Text("AppSpace", fontSize = 21.sp, fontWeight = FontWeight.Bold)
                         Text(
-                            "Похожие приложения",
+                            "Магазин приложений",
                             fontSize = 12.sp,
                             color = Color.White.copy(alpha = 0.8f)
                         )

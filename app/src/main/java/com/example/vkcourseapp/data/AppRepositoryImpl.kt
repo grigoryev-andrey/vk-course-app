@@ -8,8 +8,8 @@ import javax.inject.Inject
 class AppRepositoryImpl @Inject constructor(
     private val appApi: AppApi,
 ): AppRepository {
-    override suspend fun getAppDetails(): AppDetails {
-        return appApi.getAppDetails().toDomain()
+    override suspend fun getAppDetails(id: String): AppDetails {
+        return appApi.getAppDetails(id).toDomain()
     }
 
     override suspend fun getAppsList(): List<AppsItem> {

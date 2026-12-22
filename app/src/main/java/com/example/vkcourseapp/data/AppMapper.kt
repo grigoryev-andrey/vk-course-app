@@ -4,13 +4,14 @@ import com.example.vkcourseapp.domain.AppDetails
 import com.example.vkcourseapp.domain.AppsItem
 
 fun AppDetailsDto.toDomain(): AppDetails = AppDetails(
+    id = this.id,
     name = this.name,
     developer = this.developer,
     category = this.category,
     ageRating = this.ageRating,
     size = this.size.toFloat(),
     iconUrl = this.icon,
-    screenshotUrlList = this.screenshots,
+    screenshotUrlList = this.screenshotUrlList,
     description = this.description,
 )
 
